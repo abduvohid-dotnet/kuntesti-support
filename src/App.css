@@ -1,0 +1,176 @@
+.support-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 4rem 1.5rem;
+  background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.25), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.2), transparent 50%),
+    #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.support-page__glow {
+  position: absolute;
+  inset: 12% 40% -20% -20%;
+  background: conic-gradient(from 120deg at 50% 50%, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.35), rgba(56, 189, 248, 0.2));
+  filter: blur(120px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.support-content {
+  position: relative;
+  z-index: 1;
+  width: min(960px, 100%);
+  padding: 3.5rem clamp(1.5rem, 4vw, 3rem);
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.55);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(24px);
+  display: grid;
+  gap: 2.5rem;
+  color: #f8fafc;
+}
+
+.hero {
+  display: grid;
+  gap: 1rem;
+  text-align: center;
+}
+
+.hero__badge {
+  justify-self: center;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.16rem;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(148, 163, 184, 0.1);
+  color: #e2e8f0;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 4vw, 3.4rem);
+  font-weight: 700;
+}
+
+.hero p {
+  margin: 0 auto;
+  max-width: 540px;
+  color: rgba(226, 232, 240, 0.85);
+  font-size: 1.05rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  border-radius: 20px;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.8);
+  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
+  color: inherit;
+}
+
+.contact-card:hover,
+.contact-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(148, 163, 184, 0.5);
+  background: rgba(30, 41, 59, 0.85);
+}
+
+.contact-card__icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.contact-card__label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.contact-card__value {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f1f5f9;
+
+  /* 🔑 uzun matnlarni card ichiga sig‘dirish uchun */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+
+.support-extra {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.support-extra p {
+  margin: 0;
+  max-width: 520px;
+  color: rgba(226, 232, 240, 0.8);
+  font-size: 0.98rem;
+}
+
+.primary-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2.3rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #38bdf8, #a855f7);
+  color: #0f172a;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  box-shadow: 0 15px 30px rgba(56, 189, 248, 0.25);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.primary-action:hover,
+.primary-action:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(168, 85, 247, 0.35);
+}
+
+@media (max-width: 640px) {
+  .support-page {
+    padding: 3rem 1rem;
+  }
+
+  .support-content {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .contact-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .support-extra p {
+    font-size: 0.95rem;
+  }
+}
